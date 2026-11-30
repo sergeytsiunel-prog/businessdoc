@@ -15,13 +15,14 @@
     while (el && el.tagName !== 'A') { el = el.parentElement; }
     if (!el) { return; }
     var href = el.getAttribute('href') || '';
+    var label = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60);
     var mark = el.getAttribute('data-goal');
     if (mark) { goal(mark, { label: label, page: location.pathname }); }
-    var label = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60);
     if (href.indexOf('wa.me') > -1 || href.indexOf('api.whatsapp') > -1) {
       goal('whatsapp_click', { label: label });
     } else if (href.indexOf('t.me') > -1) {
       goal('telegram_click', { label: label });
+      goal('tg', { label: label });
     } else if (href.indexOf('tel:') === 0) {
       goal('call_click', { label: label });
     } else if (href.indexOf('mailto:') === 0) {
